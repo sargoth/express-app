@@ -1,0 +1,15 @@
+services:
+  express-app:
+    image: sargoth/express-app:latest
+    container_name: express-app
+    ports:
+      - "8080:8080"
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
+
+  watchtower:
+    image: nickfedor/watchtower:latest
+    container_name: watchtower
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: --interval 60 --label-enable
